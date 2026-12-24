@@ -38,6 +38,26 @@ Removing a stopped lightweight profile removes its saved configuration, ownershi
 
 For source review, provide the project's source files and dependency manifest, this document and the README, excluding private data, logs, credentials, generated test artifacts, and uploaded user schematics. The dashboard's localhost address is not publicly accessible to a reviewer.
 
+## Source review guide
+
+The review includes the lightweight automation implementations, not only their descriptions. Start with these files.
+
+| Area | Source |
+| --- | --- |
+| Application identity and Microsoft URL validation | `server/light/sign-in.mjs` |
+| PKCE sign-in, isolated callback, Java entitlement check | `server/light/browser-auth.mjs` |
+| Verified identity before server connection | `server/light/session.mjs` |
+| Profile ownership records and owner-only job controls | `server/light/manager.mjs` |
+| Desktop ownership checks and command permissions | `server/control-center.mjs` |
+| AutoBuild and EasyPlace | `server/light/build-loop.mjs`, `server/light/jobs.mjs`, `server/light/target.mjs` |
+| Walking, scaffolding and checkpoint recovery | `server/light/navigation.mjs`, `server/light/recovery.mjs` |
+| Server purchases, inventory transfers and selling | `server/light/supplies.mjs`, `server/light/autosell.mjs` |
+| Privacy and retention | [PRIVACY.md](PRIVACY.md) |
+
+The application does not determine whether a server operator actually permits automation. Owner confirmation is an attestation. The 24-hour ownership record for desktop controls is a cached identity check, not a live check of the launcher's current session. The desktop companion is a separate installation. Its game modules are not modified by this review update and are not represented as approved. Lightweight automation remains included for review.
+
+The latest local update rejects duplicate or contradictory OAuth callback parameters without consuming the pending approval. This is a security improvement, not an identified reason for Mojang's previous rejection. The rejection email did not identify a specific failing criterion. Review tests simulate authentication and server responses. They cannot establish production API allow-list approval or a successful live Microsoft sign-in.
+
 ## Resubmission form draft
 
 **Application name**  

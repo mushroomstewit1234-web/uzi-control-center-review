@@ -2,7 +2,13 @@
 
 Uzi Control Center is an independent local management dashboard for Minecraft Java Edition. It connects existing authenticated Uzi Client sessions to a Node service and provides an Express API, a React and TypeScript interface, WebSocket updates, and persistent local session records.
 
-**Unofficial third-party application. Not approved by or associated with Mojang Studios or Microsoft.** See [Application review and privacy information](MOJANG-REVIEW.md).
+**Unofficial third-party application. Not approved by or associated with Mojang Studios or Microsoft.** See [Application review information](MOJANG-REVIEW.md) and [Privacy information](PRIVACY.md).
+
+## Review package
+
+Download [Uzi-Control-Center-Review.zip](Uzi-Control-Center-Review.zip) and extract it to inspect or run the application. It includes the server and frontend source, dependency lockfile, launch scripts, tests and a SHA-256 source manifest. Read [MOJANG-REVIEW.md](MOJANG-REVIEW.md) for the authentication flow, full automation disclosure and source map, [PRIVACY.md](PRIVACY.md) for data handling, and [RESUBMISSION-REVIEW.md](RESUBMISSION-REVIEW.md) for changes and validation limits. Local test success does not establish live API approval.
+
+The repository owner maintains this application. Public application questions can be raised through this repository's Issues. Do not post credentials, codes, pairing links or private account data.
 
 ## Start
 
